@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcela Manuzza · Nutrición y cursos grabados</title>
+<meta name="description" content="Consultas de nutrición online y en CABA, y cursos grabados para hacer a tu ritmo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --albahaca:#173a2b; --hoja:#2c6a4c; --papel:#f3f5f0; --blanco:#ffffff; --tinta:#121a15; --gris:#55605a;
+  --tomate:#d93f27; --limon:#f2d064; --linea:#d9dfd8;
+  --fd:"Gloock", Georgia, serif; --fb:"Instrument Sans", system-ui, sans-serif;
+  --r:18px; --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 var(--fb);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tomate);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--fd);font-weight:400;margin:0;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.salto{position:absolute;left:-9999px;top:8px;background:var(--tinta);color:#fff;padding:10px 14px;border-radius:8px;z-index:50}
+.salto:focus{left:12px}
+
+/* encabezado */
+.cab{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--papel) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.cab.con-borde{border-color:var(--linea)}
+.cab .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.marca{display:flex;flex-direction:column;text-decoration:none;line-height:1.05}
+.marca b{font:400 24px/1 var(--fd)}
+.marca small{font-size:13px;color:var(--gris);margin-top:4px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:color-mix(in srgb,var(--hoja) 10%,transparent)}
+.nav a[aria-current="page"]{background:color-mix(in srgb,var(--hoja) 14%,transparent)}
+.nav .btn[aria-current="page"]{background:var(--albahaca);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .25s}
+.btn:active{transform:scale(.97)}
+.btn-tomate{background:var(--tomate);color:#fff}
+.btn-tomate:hover{background:#c13520}
+.btn-borde{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.btn-borde:hover{background:var(--tinta);color:var(--papel)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px;margin-left:6px}
+.menu-btn{display:none;margin-left:auto;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--tinta);background:transparent;font-weight:600}
+
+/* vistas */
+.vista{display:none}
+.vista.activa{display:block;animation:entra .5s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+
+/* portada */
+.portada{position:relative;min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);align-items:center;gap:40px;padding-block:48px 72px}
+.portada h1{font-size:clamp(3.2rem,6.6vw,7.2rem);line-height:.9;letter-spacing:-.025em}
+.portada h1 span{display:block;overflow:hidden;padding-bottom:.06em}
+.portada h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:sube .9s var(--ease) forwards}
+.portada h1 span:nth-child(2) i{animation-delay:.12s}
+.portada h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes sube{to{transform:none}}
+.portada .bajada{max-width:30ch;font-size:clamp(18px,1.6vw,21px);color:var(--gris);margin:28px 0 32px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.collage{position:relative;height:min(78svh,700px);min-height:520px}
+.collage figure{position:absolute;margin:0;overflow:hidden;border-radius:var(--r);box-shadow:0 30px 60px -30px rgba(18,26,21,.45);will-change:transform;opacity:0;animation:aparece 1s var(--ease) forwards}
+.collage img{width:100%;height:100%;object-fit:cover}
+.f1{inset:6% 8% 22% 6%;animation-delay:.15s!important}
+.f2{width:44%;aspect-ratio:4/5;right:0;bottom:0;animation-delay:.45s!important}
+.f3{width:38%;aspect-ratio:1;left:0;bottom:4%;animation-delay:.6s!important}
+@keyframes aparece{from{opacity:0;clip-path:inset(30% 0 0 0 round var(--r))}to{opacity:1;clip-path:inset(0 0 0 0 round var(--r))}}
+.sello{position:absolute;top:0;right:4%;width:116px;height:116px;border-radius:50%;background:var(--limon);display:grid;place-items:center;text-align:center;font:600 14px/1.15 var(--fb);color:var(--albahaca);transform:rotate(-8deg);z-index:2;box-shadow:0 12px 30px -14px rgba(18,26,21,.5)}
+.sello b{display:block;font:400 30px/1 var(--fd)}
+
+/* bloque verde: cursos */
+.recetario{background:var(--albahaca);color:var(--papel);border-radius:36px 36px 0 0;margin-top:-8px}
+.recetario .wrap{padding-block:96px 40px}
+.titular{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:56px}
+.titular h2{font-size:clamp(2.6rem,5.4vw,5rem)}
+.titular p{color:color-mix(in srgb,var(--papel) 78%,transparent);font-size:18px;max-width:42ch}
+/* escena con scroll: las fichas se despliegan como un recetario */
+.escena{position:relative;height:170vh}
+.escena .pin{position:sticky;top:72px;height:calc(100svh - 72px);display:flex;align-items:center}
+.mazo{position:relative;width:100%;height:min(560px,80%)}
+.ficha{position:absolute;top:0;left:50%;width:min(380px,30vw);height:100%;margin-left:calc(min(380px,30vw) / -2);background:var(--papel);color:var(--tinta);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transform-origin:50% 110%;will-change:transform}
+.ficha .foto{height:46%;overflow:hidden}
+.ficha .foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ficha:hover .foto img{transform:scale(1.05)}
+.ficha .cuerpo{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.etq{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--hoja) 14%,transparent);color:var(--albahaca)}
+.ficha h3{font-size:30px;line-height:1.02}
+.datos{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--gris)}
+.pie-ficha{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.precio{font:400 28px/1 var(--fd)}
+.precio small{display:block;font:500 12px/1.3 var(--fb);color:var(--gris);margin-top:4px}
+.recetario .nota{color:color-mix(in srgb,var(--papel) 70%,transparent);font-size:15px;padding-bottom:40px}
+
+/* cómo funciona la compra */
+.como{background:var(--albahaca);color:var(--papel)}
+.como .wrap{padding-block:24px 110px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.paso{border-top:1.5px solid color-mix(in srgb,var(--papel) 35%,transparent);padding-top:22px}
+.paso b{font:400 54px/1 var(--fd);color:var(--limon);display:block;margin-bottom:14px}
+.paso h3{font-size:26px;margin-bottom:8px}
+.paso p{color:color-mix(in srgb,var(--papel) 76%,transparent)}
+
+/* consultas */
+.consultas{padding-block:110px 60px}
+.consultas .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.consultas h2{font-size:clamp(2.6rem,5vw,4.6rem);margin-bottom:22px}
+.consultas .intro{color:var(--gris);font-size:19px;max-width:36ch;margin-bottom:28px}
+.foto-alta{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;position:sticky;top:96px}
+.foto-alta img{width:100%;height:100%;object-fit:cover}
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:44px}
+.modo{background:var(--blanco);border-radius:var(--r);padding:24px;border:1px solid var(--linea)}
+.modo h3{font-size:28px;margin-bottom:8px}
+.modo p{color:var(--gris);font-size:16px}
+.linea-tiempo{list-style:none;margin:0;padding:0;counter-reset:p}
+.linea-tiempo li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid var(--linea)}
+.linea-tiempo li:last-child{border-bottom:1px solid var(--linea)}
+.linea-tiempo .cuando{font:400 26px/1 var(--fd);color:var(--hoja)}
+.linea-tiempo h3{font:600 18px/1.3 var(--fb);margin-bottom:6px}
+.linea-tiempo p{color:var(--gris)}
+.cierre{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.cierre p{color:var(--gris)}
+
+/* franja de frase */
+.frase{padding-block:40px 120px}
+.frase p{font:400 clamp(2.2rem,4.6vw,4.2rem)/1.06 var(--fd);max-width:20ch}
+
+/* pie */
+.pie{background:var(--tinta);color:var(--papel)}
+.pie .wrap{padding-block:64px 40px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:32px}
+.pie .grande{font:400 clamp(2.4rem,5vw,4.4rem)/1 var(--fd)}
+.pie a{text-decoration:none;color:color-mix(in srgb,var(--papel) 80%,transparent)}
+.pie a:hover{color:var(--papel)}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pie .legal{grid-column:1/-1;border-top:1px solid #2c3630;padding-top:22px;font-size:14px;color:#9aa59e}
+
+/* página de curso */
+.curso{padding-block:40px 110px}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;margin-bottom:20px}
+.curso-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:48px;align-items:start}
+.curso h1{font-size:clamp(2.8rem,6vw,5.4rem);margin:10px 0 18px}
+.curso .resumen{font-size:20px;color:var(--gris);max-width:44ch;margin-bottom:28px}
+.video{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:var(--tinta);border:0;padding:0;width:100%;display:block}
+.video img{width:100%;height:100%;object-fit:cover;opacity:.78;transition:opacity .3s,transform .8s var(--ease)}
+.video:hover img{opacity:.66;transform:scale(1.03)}
+.video .play{position:absolute;inset:0;display:grid;place-items:center}
+.video .play span{width:88px;height:88px;border-radius:50%;background:var(--papel);display:grid;place-items:center;box-shadow:0 0 0 14px color-mix(in srgb,var(--papel) 25%,transparent);transition:transform .3s var(--ease)}
+.video:hover .play span{transform:scale(1.08)}
+.video .play svg{width:30px;height:30px;margin-left:5px;fill:var(--albahaca)}
+.video .rotulo{position:absolute;left:20px;bottom:18px;color:#fff;font-weight:600;font-size:15px}
+.temario{margin-top:48px}
+.temario h2{font-size:38px;margin-bottom:18px}
+.clases{list-style:none;margin:0;padding:0;counter-reset:c}
+.clases li{counter-increment:c;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:18px 0;border-top:1px solid var(--linea)}
+.clases li::before{content:counter(c,decimal-leading-zero);font:400 22px/1 var(--fd);color:var(--hoja)}
+.clases b{font-weight:600}
+.clases span{color:var(--gris);font-size:15px}
+.compra{position:sticky;top:96px;background:var(--blanco);border-radius:24px;padding:28px;border:1px solid var(--linea);box-shadow:0 30px 60px -40px rgba(18,26,21,.4)}
+.compra .precio{font-size:48px}
+.compra ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.compra li{display:flex;gap:10px;align-items:flex-start}
+.compra li svg{flex:none;width:20px;height:20px;margin-top:3px;stroke:var(--hoja);fill:none;stroke-width:2.4}
+.compra .btn{width:100%}
+.compra .aviso{font-size:13px;color:var(--gris);margin-top:14px}
+
+/* turno */
+.turno{padding-block:40px 110px}
+.turno-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.turno h1{font-size:clamp(2.8rem,6vw,5.4rem);margin-bottom:18px}
+.turno .intro{color:var(--gris);font-size:19px;max-width:34ch;margin-bottom:28px}
+.turno .foto-alta{aspect-ratio:1}
+.panel{background:var(--blanco);border-radius:24px;padding:32px;border:1px solid var(--linea)}
+.pasos-turno{display:flex;gap:8px;margin-bottom:28px}
+.pasos-turno span{flex:1;height:5px;border-radius:999px;background:var(--linea);transition:background .4s}
+.pasos-turno span.hecho{background:var(--hoja)}
+.etapa{display:none}
+.etapa.activa{display:block;animation:entra .4s var(--ease)}
+.etapa h2{font-size:34px;margin-bottom:6px}
+.etapa .ayuda{color:var(--gris);margin-bottom:20px}
+.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:24px}
+.op{position:relative}
+.op input{position:absolute;opacity:0;inset:0}
+.op label{display:block;min-height:56px;padding:15px 18px;border-radius:14px;border:1.5px solid var(--linea);font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.op label small{display:block;font-weight:400;color:var(--gris);font-size:14px;margin-top:2px}
+.op input:checked+label{border-color:var(--hoja);background:color-mix(in srgb,var(--hoja) 8%,transparent)}
+.op input:focus-visible+label{outline:3px solid var(--tomate);outline-offset:2px}
+.campo{display:grid;gap:6px;margin-bottom:16px}
+.campo label{font-weight:600;font-size:15px}
+.campo input,.campo textarea{font:inherit;padding:14px 16px;border-radius:12px;border:1.5px solid var(--linea);background:var(--papel);min-height:52px}
+.campo input:focus,.campo textarea:focus{border-color:var(--hoja);outline:none}
+.botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.error{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:8px}
+.mensaje{white-space:pre-wrap;background:var(--papel);border-radius:14px;padding:18px;font-size:15px;margin:14px 0 20px;border:1px dashed var(--linea)}
+.listo{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.listo i{width:52px;height:52px;border-radius:50%;background:var(--hoja);display:grid;place-items:center;flex:none;animation:pop .5s var(--ease)}
+.listo i svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:3}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+
+/* modal */
+dialog{border:0;border-radius:24px;padding:0;max-width:min(560px,calc(100% - 32px));width:100%;background:var(--papel);color:var(--tinta);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(18,26,21,.6);backdrop-filter:blur(4px)}
+dialog[open]{animation:entra .35s var(--ease)}
+.modal{padding:32px}
+.modal h2{font-size:34px;margin-bottom:12px}
+.modal p{color:var(--gris);margin-bottom:14px}
+.plataformas{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.plataformas span{padding:8px 14px;border-radius:999px;background:var(--blanco);border:1px solid var(--linea);font-weight:600;font-size:14px}
+.cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--blanco);font-size:22px;line-height:1}
+
+/* celular */
+@media (max-width:900px){
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav{position:fixed;inset:72px 0 auto 0;flex-direction:column;align-items:stretch;gap:4px;padding:16px 24px 24px;background:var(--papel);border-bottom:1px solid var(--linea);transform:translateY(-120%);transition:transform .35s var(--ease);z-index:-1}
+  .nav.abierto{transform:none}
+  .nav a{padding:14px 12px;font-size:18px}
+  .nav .btn{margin:8px 0 0}
+  .portada{grid-template-columns:1fr;min-height:auto;padding-top:28px;gap:28px}
+  .collage{height:auto;min-height:0;aspect-ratio:1/1.05}
+  .f1{inset:0 0 26% 0}
+  .f2{width:46%}
+  .f3{width:42%;bottom:0}
+  .sello{width:92px;height:92px;top:-14px;right:-6px;font-size:12px}
+  .sello b{font-size:24px}
+  .titular,.consultas .grid,.curso-grid,.turno-grid{grid-template-columns:1fr;gap:28px}
+  .escena{height:auto}
+  .escena .pin{position:static;height:auto;display:block}
+  .mazo{height:auto;display:grid;gap:18px}
+  .ficha{position:relative;left:auto;width:100%;margin:0;height:auto;transform:none!important}
+  .ficha .foto{height:auto;aspect-ratio:16/10}
+  .como .wrap{grid-template-columns:1fr}
+  .foto-alta{position:relative;top:0;aspect-ratio:16/11}
+  .modos{grid-template-columns:1fr}
+  .linea-tiempo li{grid-template-columns:1fr;gap:6px}
+  .pie .wrap{grid-template-columns:1fr}
+  .compra{position:relative;top:0}
+  .recetario .wrap{padding-top:72px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .portada h1 span i{transform:none}
+  .collage figure{opacity:1}
+}
+</style>
+</head>
+<body>
+<style>body{padding-bottom:52px!important}@media (max-width:600px){#jv-propuesta .jv-largo{display:none}}</style><div id="jv-propuesta" role="note" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;justify-content:center;align-items:center;gap:6px 12px;min-height:44px;padding:6px 12px;background:rgba(0,0,0,.92);color:#fff;font:500 13px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center"><span>Propuesta de <a href="https://desarrollodigital.vercel.app" style="color:#fff">Estudio Flores</a> para Lic Marcela Manuzza. No es la web oficial<span class="jv-largo"> y los textos son de ejemplo. Plan Premium</span>.</span><a href="https://wa.me/5491178124969?text=Hola%20Joaqu%C3%ADn%2C%20vi%20la%20propuesta%20de%20web%20para%20Lic%20Marcela%20Manuzza%20y%20me%20interesa%20qued%C3%A1rmela." style="flex:none;display:inline-block;padding:7px 14px;border-radius:999px;background:#fff;color:#000;font-weight:700;text-decoration:none">Quiero quedármela</a></div>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="cab" id="cab">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Marcela Manuzza, inicio"><b>Marcela Manuzza</b><small>Licenciada en Nutrición</small></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#cursos" data-ir="inicio" data-ancla="cursos">Cursos</a>
+      <a href="#consultas" data-ir="inicio" data-ancla="consultas">Consultas</a>
+      <a href="#primera" data-ir="inicio" data-ancla="primera">Primera consulta</a>
+      <a class="btn btn-tomate" href="#turno">Pedir turno</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<!-- ===================== INICIO ===================== -->
+<section class="vista activa" id="v-inicio" data-vista="inicio" aria-labelledby="h-inicio">
+  <div class="wrap portada">
+    <div>
+      <h1 id="h-inicio" tabindex="-1"><span><i>Comer bien</i></span><span><i>se aprende,</i></span><span><i>a tu ritmo.</i></span></h1>
+      <p class="bajada">Consultas de nutrición online y en CABA, y cursos grabados para que avances cuando puedas, desde el celu.</p>
+      <div class="acciones">
+        <a class="btn btn-tomate" href="#cursos" data-ancla="cursos">Ver los cursos</a>
+        <a class="btn btn-borde" href="#turno">Pedir turno</a>
+      </div>
+    </div>
+    <div class="collage" id="collage" aria-hidden="true">
+      <figure class="f1" data-prof="0.35"><img src="fotos/mesa-desayuno.jpg" alt=""></figure>
+      <figure class="f2" data-prof="0.9"><img src="fotos/curso-online.jpg" alt=""></figure>
+      <figure class="f3" data-prof="0.6"><img src="fotos/cocinar.jpg" alt=""></figure>
+      <div class="sello"><span><b>3</b>cursos<br>grabados</span></div>
+    </div>
+  </div>
+
+  <div class="recetario" id="cursos">
+    <div class="wrap">
+      <div class="titular">
+        <h2>Tu recetario de cursos</h2>
+        <p>Cada curso es una ficha: lo que aprendés, cuánto dura y cómo accedés. Lo comprás, te llega el acceso por mail y lo hacés a tu ritmo.</p>
+      </div>
+      <div class="escena" id="escena">
+        <div class="pin">
+          <div class="mazo" id="mazo"></div>
+        </div>
+      </div>
+      <p class="nota">Cursos, contenidos y precios de ejemplo: los reemplazamos por los tuyos.</p>
+    </div>
+  </div>
+
+  <div class="como" aria-labelledby="h-como">
+    <h2 id="h-como" class="salto">Cómo se compra un curso</h2>
+    <div class="wrap">
+      <div class="paso"><b>1</b><h3>Elegís el curso</h3><p>Mirás el video de presentación y las clases que trae antes de decidir.</p></div>
+      <div class="paso"><b>2</b><h3>Pagás en tu plataforma</h3><p>El botón «Comprar» te lleva al pago seguro de la plataforma donde están los videos.</p></div>
+      <div class="paso"><b>3</b><h3>Lo hacés cuando puedas</h3><p>Te llega el acceso por mail y avanzás desde el celu o la compu, a tu ritmo.</p></div>
+    </div>
+  </div>
+
+  <section class="wrap consultas" id="consultas" aria-labelledby="h-consultas">
+    <div class="grid">
+      <div class="foto-alta"><img src="fotos/registro.jpg" alt="Manos escribiendo en un cuaderno, junto a una taza de café"></div>
+      <div>
+        <h2 id="h-consultas">Consultas que te ordenan, no que te retan</h2>
+        <p class="intro">Si preferís acompañamiento uno a uno, trabajamos juntas con un plan pensado para tu vida real.</p>
+        <div class="modos">
+          <div class="modo"><h3>Online</h3><p>Por videollamada, desde donde estés. El plan y el seguimiento te llegan por mail.</p></div>
+          <div class="modo"><h3>Presencial</h3><p>En el consultorio, en CABA. La dirección te la paso al confirmar el turno.</p></div>
+        </div>
+        <h3 id="primera" style="font:400 38px/1 var(--fd);margin-bottom:6px">Tu primera consulta, paso a paso</h3>
+        <p style="color:var(--gris);margin-bottom:14px">Para que llegues sabiendo qué va a pasar.</p>
+        <ol class="linea-tiempo">
+          <li><span class="cuando">Antes</span><div><h3>Anotá cómo comés un día normal</h3><p>Sin cambiar nada. Si tenés análisis recientes, traelos o mandalos.</p></div></li>
+          <li><span class="cuando">Durante</span><div><h3>Charlamos de tu rutina y tu objetivo</h3><p>Horarios, gustos, lo que te cuesta. Sin balanza de por medio si no querés.</p></div></li>
+          <li><span class="cuando">Después</span><div><h3>Te llevás un plan posible</h3><p>Con ideas concretas para la semana y la fecha del próximo control.</p></div></li>
+        </ol>
+        <div class="cierre"><a class="btn btn-tomate" href="#turno">Pedir mi primer turno</a><p>Te respondo por mensaje para coordinar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap frase" aria-label="Frase">
+    <p>Menos dietas de turno, más hábitos que se quedan.</p>
+  </section>
+</section>
+
+<!-- ===================== CURSO ===================== -->
+<section class="vista" id="v-curso" data-vista="curso" aria-labelledby="h-curso">
+  <div class="wrap curso">
+    <a class="volver" href="#cursos" data-ancla="cursos">Volver a los cursos</a>
+    <div class="curso-grid">
+      <div>
+        <span class="etq" id="c-etq">Curso grabado de ejemplo</span>
+        <h1 id="h-curso" tabindex="-1"></h1>
+        <p class="resumen" id="c-resumen"></p>
+        <button class="video" id="c-video" aria-label="Ver el video de presentación del curso">
+          <img id="c-img" src="" alt="">
+          <span class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></span>
+          <span class="rotulo">Video de presentación</span>
+        </button>
+        <div class="temario">
+          <h2>Lo que vas a ver</h2>
+          <ol class="clases" id="c-clases"></ol>
+        </div>
+      </div>
+      <aside class="compra" aria-label="Comprar el curso">
+        <div class="precio" id="c-precio"></div>
+        <ul id="c-incluye"></ul>
+        <button class="btn btn-tomate" id="c-comprar">Comprar el curso</button>
+        <p class="aviso">Precio de ejemplo. El pago se hace en tu plataforma de cursos.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TURNO ===================== -->
+<section class="vista" id="v-turno" data-vista="turno" aria-labelledby="h-turno">
+  <div class="wrap turno">
+    <div class="turno-grid">
+      <div>
+        <h1 id="h-turno" tabindex="-1">Pedí tu turno</h1>
+        <p class="intro">Tres preguntas y te queda el mensaje listo para mandármelo por Instagram. Te respondo para confirmar día y horario.</p>
+        <div class="foto-alta"><img src="fotos/verduras.jpg" alt="Verduras frescas sobre una tabla de cocina"></div>
+      </div>
+      <form class="panel" id="formTurno" novalidate>
+        <div class="pasos-turno" aria-hidden="true"><span class="hecho"></span><span></span><span></span></div>
+        <fieldset class="etapa activa" data-etapa="1" style="border:0;padding:0;margin:0">
+          <legend><h2>¿Cómo preferís?</h2></legend>
+          <p class="ayuda">Paso 1 de 3</p>
+          <div class="opciones">
+            <div class="op"><input type="radio" name="modo" id="m1" value="online"><label for="m1">Online<small>Por videollamada</small></label></div>
+            <div class="op"><input type="radio" name="modo" id="m2" value="presencial"><label for="m2">Presencial<small>En CABA</small></label></div>
+          </div>
+          <div class="error" id="e1" role="alert"></div>
+          <div class="botones"><span></span><button type="button" class="btn btn-tomate" data-sig="2">Seguir</button></div>
+        </fieldset>
+        <fieldset class="etapa" data-etapa="2" style="border:0;padding:0;margin:0">
+          <legend><h2>¿Qué te trae?</h2></legend>
+          <p class="ayuda">Paso 2 de 3. Elegí la que más se parezca.</p>
+          <div class="opciones">
+            <div class="op"><input type="radio" name="motivo" id="o1" value="ordenar mi alimentación"><label for="o1">Ordenar mi alimentación</label></div>
+            <div class="op"><input type="radio" name="motivo" id="o2" value="bajar de peso de forma sostenible"><label for="o2">Bajar de peso sin dietas extremas</label></div>
+            <div class="op"><input type="radio" name="motivo" id="o3" value="mejorar mi relación con la comida"><label for="o3">Mi relación con la comida</label></div>
+            <div class="op"><input type="radio" name="motivo" id="o4" value="otro motivo"><label for="o4">Otro motivo</label></div>
+          </div>
+          <div class="campo"><label for="franja">¿En qué horario te queda mejor?</label>
+            <input id="franja" name="franja" placeholder="Por ejemplo: martes o jueves a la tarde"></div>
+          <div class="error" id="e2" role="alert"></div>
+          <div class="botones"><button type="button" class="btn btn-borde" data-sig="1">Atrás</button><button type="button" class="btn btn-tomate" data-sig="3">Seguir</button></div>
+        </fieldset>
+        <fieldset class="etapa" data-etapa="3" style="border:0;padding:0;margin:0">
+          <legend><h2>¿Cómo te llamás?</h2></legend>
+          <p class="ayuda">Paso 3 de 3</p>
+          <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="given-name" required></div>
+          <div class="error" id="e3" role="alert"></div>
+          <div class="botones"><button type="button" class="btn btn-borde" data-sig="2">Atrás</button><button type="button" class="btn btn-tomate" id="armar">Armar mi mensaje</button></div>
+        </fieldset>
+        <div class="etapa" data-etapa="4" aria-live="polite">
+          <div class="listo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h2>Tu mensaje está listo</h2></div>
+          <p class="ayuda">Lo copiamos para que lo pegues en el chat de Instagram.</p>
+          <div class="mensaje" id="mensaje"></div>
+          <div class="botones"><button type="button" class="btn btn-borde" data-sig="1">Cambiar algo</button><a class="btn btn-tomate" id="irIG" href="https://ig.me/m/nutricionistamanuzza" target="_blank" rel="noopener">Copiar y abrir Instagram</a></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div><p class="grande">Marcela Manuzza</p><p style="margin-top:10px;color:#c9d1cb">Licenciada en Nutrición. Consultas online y en CABA.</p></div>
+    <ul><li><a href="#cursos" data-ancla="cursos">Cursos</a></li><li><a href="#consultas" data-ancla="consultas">Consultas</a></li><li><a href="#turno">Pedir turno</a></li></ul>
+    <ul><li><a href="https://www.instagram.com/nutricionistamanuzza/" target="_blank" rel="noopener">Instagram</a></li></ul>
+    <p class="legal">Fotos libres de StockSnap y Rawpixel (CC0).</p>
+  </div>
+</footer>
+
+<dialog id="dlgComprar" aria-labelledby="dc-t">
+  <div class="modal">
+    <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="dc-t">Así sigue la compra</h2>
+    <p>En tu web real, este botón lleva directo al pago de la plataforma donde están tus videos. Ahí la persona paga, recibe el acceso por mail y empieza a ver las clases.</p>
+    <p>Funciona con la que ya uses o elijas:</p>
+    <div class="plataformas"><span>Hotmart</span><span>Mercado Pago</span><span>Tiendanube</span><span>Kajabi</span><span>Teachable</span></div>
+    <p style="font-size:14px">Esto es una demostración: no se cobra nada.</p>
+    <button class="btn btn-tomate" data-cerrar style="width:100%">Entendido</button>
+  </div>
+</dialog>
+<dialog id="dlgVideo" aria-labelledby="dv-t">
+  <div class="modal">
+    <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="dv-t">Acá va tu video</h2>
+    <p>Un video corto donde contás de qué se trata el curso y para quién es. Lo subís a YouTube o Vimeo (o a tu plataforma) y aparece en este lugar.</p>
+    <button class="btn btn-tomate" data-cerrar style="width:100%">Entendido</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  // cursos de ejemplo (se reemplazan por los de Marcela)
+  var CURSOS = [
+    { id: 'comer-tranquila', titulo: 'Volver a comer tranquila', foto: 'fotos/curso-1.jpg', resumen: 'Para dejar de vivir la comida como un examen: entender el hambre, ordenar las comidas del día y salir del «arranco el lunes».', clases: 6, horas: '2 h 40 min', precio: '$ 24.900',
+      temario: [['Por qué las dietas no se sostienen', '22 min'], ['Hambre real y hambre emocional', '28 min'], ['Cómo armar un plato que te deje bien', '31 min'], ['Comer afuera sin culpa', '24 min'], ['Qué hacer cuando «te pasás»', '26 min'], ['Tu plan para las próximas semanas', '29 min']] },
+    { id: 'viandas', titulo: 'Viandas de la semana', foto: 'fotos/curso-2.jpg', resumen: 'Planificá, comprá y cociná una vez para comer bien de lunes a viernes, con recetas simples y listas de compras.', clases: 5, horas: '2 h 10 min', precio: '$ 19.900',
+      temario: [['Planificar sin volverse loca', '20 min'], ['La lista de compras que te ahorra plata', '24 min'], ['Cocinar en tanda en dos horas', '38 min'], ['Guardar y congelar bien', '21 min'], ['Doce viandas para rotar', '27 min']] },
+    { id: 'desayunos', titulo: 'Desayunos que sostienen', foto: 'fotos/curso-3.jpg', resumen: 'Ideas para desayunar y merendar rico, rápido y sin llegar con hambre voraz a la noche.', clases: 4, horas: '1 h 30 min', precio: '$ 14.900',
+      temario: [['Qué hace que un desayuno te dure', '19 min'], ['Diez desayunos en cinco minutos', '26 min'], ['Meriendas para llevar', '22 min'], ['Antojos de la tarde', '23 min']] }
+  ];
+
+  // fichas del recetario
+  var mazo = $('#mazo');
+  CURSOS.forEach(function (c, i) {
+    var a = document.createElement('article');
+    a.className = 'ficha'; a.dataset.i = i;
+    a.innerHTML = '<div class="foto"><img src="' + c.foto + '" alt="" loading="lazy"></div>' +
+      '<div class="cuerpo"><span class="etq">Curso grabado de ejemplo</span><h3>' + c.titulo + '</h3>' +
+      '<div class="datos"><span>' + c.clases + ' clases</span><span>' + c.horas + '</span><span>Acceso por 12 meses</span></div>' +
+      '<div class="pie-ficha"><div class="precio">' + c.precio + '<small>Precio de ejemplo</small></div>' +
+      '<a class="btn btn-borde" href="#curso/' + c.id + '" aria-label="Ver el curso ' + c.titulo + '">Ver curso</a></div></div>';
+    mazo.appendChild(a);
+  });
+  var fichas = $$('.ficha', mazo);
+
+  // escena: las fichas arrancan apiladas y se abren en abanico al bajar
+  var escena = $('#escena');
+  function abanico() {
+    if (innerWidth <= 900) { fichas.forEach(function (f) { f.style.transform = ''; }); return; }
+    var r = escena.getBoundingClientRect();
+    var total = escena.offsetHeight - innerHeight;
+    var p = quieto ? 1 : Math.min(1, Math.max(0, -r.top / (total * .7)));
+    var e = 1 - Math.pow(1 - p, 3);
+    var ancho = Math.min(380, innerWidth * .3), sep = Math.min(ancho + 34, (Math.min(innerWidth, 1240) - 48 - ancho) / 2);
+    fichas.forEach(function (f, i) {
+      var k = i - 1;
+      var x = k * sep * e, rot = k * 7 * (1 - e) + (k === 0 ? 0 : k * -1.5 * (1 - e)), y = Math.abs(k) * 22 * (1 - e) - 10 * e;
+      f.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + rot + 'deg)';
+      f.style.zIndex = i === 1 ? 3 : 2;
+    });
+  }
+
+  // collage con profundidad: se mueve distinto con el mouse y con el scroll
+  var collage = $('#collage'), mx = 0, my = 0;
+  function profundidad() {
+    if (quieto || !collage) return;
+    var sy = Math.min(scrollY, 900);
+    $$('figure', collage).forEach(function (f) {
+      var d = parseFloat(f.dataset.prof);
+      f.style.transform = 'translate3d(' + (mx * 18 * d) + 'px,' + (my * 14 * d - sy * .12 * d) + 'px,0)';
+    });
+  }
+  addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; requestAnimationFrame(profundidad); }, { passive: true });
+  addEventListener('scroll', function () { requestAnimationFrame(abanico); requestAnimationFrame(profundidad); $('#cab').classList.toggle('con-borde', scrollY > 8); }, { passive: true });
+  addEventListener('resize', abanico);
+
+  // vistas con #hash: inicio (con anclas), curso/<id>, turno
+  var ANCLAS = ['cursos', 'consultas', 'primera'];
+  function mostrar(v) {
+    $$('.vista').forEach(function (s) { s.classList.toggle('activa', s.dataset.vista === v); });
+    $$('.nav a').forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (v === 'turno') $('.nav .btn').setAttribute('aria-current', 'page');
+  }
+  function ruta() {
+    var h = location.hash.slice(1);
+    cerrarMenu();
+    if (h.indexOf('curso/') === 0) {
+      var c = CURSOS.filter(function (x) { return x.id === h.slice(6); })[0] || CURSOS[0];
+      $('#h-curso').textContent = c.titulo; $('#c-resumen').textContent = c.resumen;
+      $('#c-img').src = c.foto; $('#c-precio').innerHTML = c.precio + '<small>Precio de ejemplo</small>';
+      $('#c-clases').innerHTML = c.temario.map(function (t) { return '<li><b>' + t[0] + '</b><span>' + t[1] + '</span></li>'; }).join('');
+      $('#c-incluye').innerHTML = [c.clases + ' clases en video (' + c.horas + ')', 'Acceso por 12 meses, desde el celu o la compu', 'Material descargable de cada clase', 'Lo hacés a tu ritmo'].map(function (t) { return '<li>' + check + '<span>' + t + '</span></li>'; }).join('');
+      document.title = c.titulo + ' · Marcela Manuzza';
+      mostrar('curso'); scrollTo(0, 0); $('#h-curso').focus({ preventScroll: true });
+      return;
+    }
+    document.title = 'Marcela Manuzza · Nutrición y cursos grabados';
+    if (h === 'turno') { mostrar('turno'); scrollTo(0, 0); $('#h-turno').focus({ preventScroll: true }); return; }
+    mostrar('inicio');
+    if (ANCLAS.indexOf(h) >= 0) { var el = document.getElementById(h); if (el) setTimeout(function () { el.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); }, 30); }
+    else if (!h || h === 'inicio') scrollTo(0, 0);
+    abanico();
+  }
+  addEventListener('hashchange', ruta);
+
+  // menú del celu
+  var menuBtn = $('#menuBtn'), nav = $('#nav');
+  function cerrarMenu() { nav.classList.remove('abierto'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menú'; }
+  menuBtn.addEventListener('click', function () { var ab = !nav.classList.contains('abierto'); nav.classList.toggle('abierto', ab); menuBtn.setAttribute('aria-expanded', String(ab)); menuBtn.textContent = ab ? 'Cerrar' : 'Menú'; });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMenu(); });
+
+  // compra y video (demo)
+  $('#c-comprar').addEventListener('click', function () { $('#dlgComprar').showModal(); });
+  $('#c-video').addEventListener('click', function () { $('#dlgVideo').showModal(); });
+  $$('[data-cerrar]').forEach(function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
+  $$('dialog').forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); });
+
+  // turno en tres pasos
+  var form = $('#formTurno');
+  function etapa(n) {
+    $$('.etapa', form).forEach(function (s) { s.classList.toggle('activa', s.dataset.etapa === String(n)); });
+    $$('.pasos-turno span', form).forEach(function (s, i) { s.classList.toggle('hecho', i < Math.min(n, 3)); });
+    var foco = $('.etapa.activa h2, .etapa.activa input', form); if (foco && n !== 1) foco.setAttribute('tabindex', '-1'), foco.focus({ preventScroll: true });
+  }
+  function valor(n) { var x = $('input[name="' + n + '"]:checked', form); return x ? x.value : ''; }
+  $$('[data-sig]', form).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = $('.etapa.activa', form).dataset.etapa, s = b.dataset.sig;
+      if (a === '1' && s === '2' && !valor('modo')) { $('#e1').textContent = 'Elegí online o presencial para seguir.'; return; }
+      if (a === '2' && s === '3' && !valor('motivo')) { $('#e2').textContent = 'Elegí un motivo para seguir.'; return; }
+      $$('.error', form).forEach(function (e) { e.textContent = ''; });
+      etapa(s);
+    });
+  });
+  $('#armar').addEventListener('click', function () {
+    var nombre = $('#nombre').value.trim();
+    if (!nombre) { $('#e3').textContent = 'Escribí tu nombre para armar el mensaje.'; $('#nombre').focus(); return; }
+    var franja = $('#franja').value.trim();
+    var txt = 'Hola Marcela, soy ' + nombre + '. Quiero pedir un turno de primera consulta ' + valor('modo') + ' para ' + valor('motivo') + '.' + (franja ? '\nMe queda mejor: ' + franja + '.' : '') + '\n¿Qué días tenés?';
+    $('#mensaje').textContent = txt; $('#e3').textContent = '';
+    etapa(4);
+  });
+  $('#irIG').addEventListener('click', function () { try { navigator.clipboard.writeText($('#mensaje').textContent); } catch (e) {} });
+
+  ruta(); abanico();
+})();
+</script>
+</body>
+</html>
